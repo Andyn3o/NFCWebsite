@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" preserveAspectRatio="xMidYMid meet">
+<defs>
+<linearGradient id="sky" x2="0" y2="1">
+<stop stop-color="#519feb"/><stop offset=".4" stop-color="#9cdaff"/><stop offset=".8" stop-color="#d4edff"/><stop offset="1" stop-color="#ffecda"/>
+</linearGradient>
+<linearGradient id="cloud" x2=".15" y2="1">
+<stop stop-color="#fffefa"/><stop offset=".35" stop-color="#fffcf7"/><stop offset=".7" stop-color="#e6f2ff"/><stop offset="1" stop-color="#b8d9fa"/>
+</linearGradient>
+<filter id="soft" x="-30%" y="-40%" width="160%" height="180%">
+<feTurbulence type="fractalNoise" baseFrequency=".013 .022" numOctaves="5" seed="16"/>
+<feDisplacementMap in="SourceGraphic" scale="62" xChannelSelector="R" yChannelSelector="G"/>
+<feGaussianBlur stdDeviation="2.6"/>
+</filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/></filter>
+<path id="bank" fill="url(#cloud)" d="M-150 250V-50Q30-80 65 40Q142 3 172 87Q245 57 274 138Q323 116 363 164Q430 140 471 188Q605 190 662 226Z"/>
+</defs>
+<path fill="url(#sky)" d="M0 0h1200v1200H0z"/>
+<g filter="url(#soft)">
+<use href="#bank" transform="translate(0 50) scale(.8 .72)" opacity=".9"/>
+<use href="#bank" transform="translate(1200 122) scale(-1 .76)" opacity=".86"/>
+<use href="#bank" transform="translate(0 525) scale(.55 .45)" opacity=".5"/>
+<use href="#bank" transform="translate(1200 705) scale(-.78 .65)" opacity=".75"/>
+<use href="#bank" transform="translate(0 820) scale(1.45 1.08)"/>
+<use href="#bank" transform="translate(1200 950) scale(-1.45 1.14)"/>
+<use href="#bank" transform="translate(0 1080) scale(1.8 1)"/>
+</g>
+<path filter="url(#grain)" opacity=".14" d="M0 0h1200v1200H0z"/>
+</svg>

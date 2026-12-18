@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 話語、教育與管理之年</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#b5dfff;isolation:isolate;position:relative;color:#102f50;font:16px system-ui,sans-serif;min-height:100svh;display:grid;place-items:center}
+main{width:min(920px,88vw);padding:36px 0}
+header,footer,.times,.controls,.row{display:flex;align-items:center;justify-content:space-between}
+header{margin-bottom:32px;justify-content:center}
+small,footer,.times,.num{font:12px ui-monospace,monospace;letter-spacing:1.5px;color:#294b69}
+@font-face{font-family:AlbumTitle;src:url("assets/fonts/title.ttf") format("truetype");font-weight:700;font-display:swap}
+.sky{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none;display:grid;place-items:center;grid-template:100% / 100%}
+.sky::before{content:"";width:max(880px,112vw,100vh);width:max(880px,112vw,100lvh);aspect-ratio:1;min-width:0;min-height:0;background:url("assets/images/sky.svg?v=3") center/100% auto no-repeat}
+header h1{margin:0;text-align:center;font:700 clamp(20px,6.6vw,42px)/1.45 AlbumTitle,"Songti TC",serif;letter-spacing:.1em;color:#10375d;text-shadow:0 1px 8px #ffffff80}
+.year{display:flex;align-items:center;justify-content:center;gap:.32em;font:italic 400 clamp(38px,8vw,62px)/1.1 Baskerville,Georgia,serif;letter-spacing:.035em;color:#174d7a;margin-bottom:6px}
+.year::before,.year::after{content:"";width:1.4em;height:1px;background:linear-gradient(90deg,transparent,currentColor)}
+.year::after{transform:rotate(180deg)}
+.theme{display:block;padding-left:.1em}
+.bars{display:inline-flex;align-items:center;height:16px;gap:3px;margin-right:7px}
+.bars i{background:currentColor;width:3px;height:14px;border-radius:2px}
+.bars i:nth-child(2){height:9px}
+.bars i:nth-child(3){height:16px}
+@media(prefers-reduced-motion:no-preference){
+  .sky::before{animation:drift 34s ease-in-out infinite alternate}
+  .year{animation:appear .8s ease-out backwards}
+  .theme{animation:appear .8s ease-out .16s backwards, title-hop 10s ease-in-out 5s infinite}
+  .bars i{animation:pulse .55s ease-in-out infinite alternate}
+  .bars i:nth-child(2){animation-delay:-.4s}
+  .bars i:nth-child(3){animation-delay:-.2s}
+  button{transition:transform .16s}
+  button:active{transform:scale(.96)}
+}
+@keyframes drift{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+@keyframes appear{from{opacity:0;transform:translateY(9px)}}
+@keyframes title-hop{
+  0%,4%,7%,100%{transform:translateY(0)}
+  2%{transform:translateY(-.18em)}
+  5.5%{transform:translateY(-.05em)}
+}
+@keyframes pulse{to{transform:scaleY(.3)}}
+article{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%}
+img{display:block;width:100%;box-shadow:0 10px 30px #14436830;border-radius:10px}
+#title{font-size:clamp(23px,3vw,32px);margin:9px 0 18px;overflow-wrap:anywhere}
+p{line-height:1.7;color:#23425f;margin:0 0 26px}
+button{border:0;background:none;color:inherit;cursor:pointer;font:inherit;min-height:44px;display:grid;place-items:center;padding:0}
+button:focus-visible,input:focus-visible{outline:2px solid #14385b;outline-offset:4px}
+.primary{background:#12528a;color:white;border-radius:30px;padding:0 24px;min-height:52px;font-weight:700}
+.controls{justify-content:center;gap:32px;margin:15px 0 22px}
+.controls button{width:48px}
+#play{width:62px;height:62px;padding:0;border-radius:50%}
+svg{width:24px;height:24px;fill:currentColor}
+input[type=range]{width:100%;margin:0;accent-color:#145c99;height:26px;cursor:pointer}
+.row{width:100%;gap:16px;border-top:1px solid #17446c38;min-height:56px;text-align:left}
+.row span:nth-child(2){flex:1;overflow-wrap:anywhere}
+.row[aria-current=true],.row[aria-current=true] .num,#status{color:#054579}
+footer{margin-top:30px;border-top:1px solid #17446c38;padding-top:12px}
+#status:empty,[hidden]{display:none}
+@media(max-width:720px){main{width:min(88vw,420px);padding:22px 0}article{display:block}header{margin-bottom:20px}img{margin:0 auto 24px}#title{margin:6px 0 10px}.controls{margin:10px 0 16px}footer{margin-top:16px}.primary{width:100%}}
+</style>
+<div class="sky" aria-hidden="true"></div>
+<main>
+<header><h1><span class="year">2027</span> <span class="theme">話語、教育與管理之年</span></h1></header>
+<article>
+<img src="assets/images/cover.png" alt="彩虹橫跨翠綠山林，前景是韓文書法與 2027 年落款">
+<section>
+<small id="count">LOCAL PREVIEW</small>
+<h2 id="title" aria-live="polite">選擇歌曲試聽</h2>
+<div id="empty"><p>可一次選取 3–4 首錄音。音檔只在這台裝置播放，重新整理後就會清除歌單。</p>
+<button class="primary" id="choose">＋ 選取音檔</button></div>
+<input hidden type="file" multiple accept="audio/*" id="files">
+<div id="player" hidden>
+<audio preload="metadata"></audio>
+<input type="range" id="seek" aria-label="播放進度" min="0" max="100" value="0" step=".1">
+<div class="times"><span id="elapsed">0:00</span><span id="duration">–:––</span></div>
+<div class="controls">
+<button id="prev" aria-label="上一首"><svg viewBox="0 0 24 24"><path d="M4 4h3v16H4zm16 0L8 12l12 8z"/></svg></button>
+<button id="play" class="primary" aria-label="播放"><svg viewBox="0 0 24 24"><path id="icon" d="M6 3v18l15-9z"/></svg></button>
+<button id="next" aria-label="下一首"><svg viewBox="0 0 24 24"><path d="M17 4h3v16h-3zM4 4l12 8-12 8z"/></svg></button>
+</div>
+<div id="list" aria-label="歌曲清單"></div>
+</div>
+<p id="status" role="status"></p>
+</section></article>
+<footer><span id="mode">本機試聽</span><button hidden id="replace">重新選曲</button></footer>
+</main>
+<script src="data/tracks.js"></script>
+<script src="scripts/player.js"></script>
+</html>
