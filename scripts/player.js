@@ -28,8 +28,32 @@ function toggle(){
     if(e.name!=='AbortError') $('status').textContent='無法播放這首歌，請確認音檔或切換歌曲。'
   })
 }
+const slides = $('slides')
+$('coverTab').onclick = () => slides.scrollTo({left:0})
+$('lyricsTab').onclick = () => slides.scrollTo({left:slides.clientWidth})
+slides.onscroll = () => {
+  const open = slides.scrollLeft > slides.clientWidth / 2
+  $('coverTab').setAttribute('aria-pressed', !open)
+  $('lyricsTab').setAttribute('aria-pressed', open)
+}
+function showLyrics(track){
+  const words = $('words')
+  const lines = lyrics[track.song] || []
+  words.replaceChildren()
+  if(!lines.length) words.textContent = '尚未提供歌詞'
+  for(const [ko, zh] of lines){
+    const pair = document.createElement('p')
+    const original = document.createElement('span')
+    original.lang = 'ko'
+    original.textContent = ko
+    pair.append(original, zh)
+    words.append(pair)
+  }
+  words.scrollTop = 0
+}
 function select(i,start=true){
   index=(i+songs.length)%songs.length
+  showLyrics(songs[index])
   $('title').textContent=songs[index].title
   $('count').textContent='TRACK '+number(index+1)+' / '+number(songs.length)
   audio.pause()
