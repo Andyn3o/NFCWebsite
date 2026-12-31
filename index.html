@@ -71,11 +71,32 @@ input[type=range]{width:100%;margin:0;accent-color:#145c99;height:26px;cursor:po
 footer{margin-top:30px;border-top:1px solid #17446c38;padding-top:12px}
 #status:empty,[hidden]{display:none}
 @media(max-width:720px){main{width:min(88vw,420px);padding:22px 0}article{display:block}header{margin-bottom:20px}.sleeve{margin-bottom:8px}#title{margin:6px 0 10px}.controls{margin:10px 0 16px}footer{margin-top:16px}.primary{width:100%}}
+#film video{display:block;width:100%;aspect-ratio:16/9;background:#101b28;border-radius:10px}
+#movie::cue{font-size:clamp(13px,3.5vw,24px);background:rgba(0,0,0,.78);color:white}
+#captions{margin-left:auto;color:#10375d;font-size:15px;font-weight:600}
+#film h2{font-size:clamp(18px,4vw,24px);margin:16px 0 4px}
+#film p{margin:0 0 12px}
+#filmError:empty{display:none}
+nav.switch{margin:0 auto 16px;border-bottom:1px solid #17446c38}
+header{margin-bottom:12px}
 </style>
 <div class="sky" aria-hidden="true"></div>
 <main>
 <header><h1><span class="year">2027</span> <span class="theme">話語、教育與管理之年</span></h1></header>
-<article>
+<nav class="switch" aria-label="播放類型">
+<button id="musicTab" aria-controls="music" aria-pressed="true">音樂</button>
+<button id="filmTab" aria-controls="film" aria-pressed="false">影片</button>
+</nav>
+<section id="film" hidden>
+<video id="movie" controls playsinline controlslist="nodownload" preload="metadata" aria-label="老師在教會講話語影片節錄">
+<track kind="subtitles" src="assets/videos/19990607/zh-Hant.vtt" srclang="zh-Hant" label="繁體中文" default>
+</video>
+<button id="captions" aria-pressed="true">中文字幕 · 開</button>
+<h2>老師在教會講話語影片節錄</h2>
+<p>1999 年 6 月 7 日 · 07:40</p>
+<p id="filmError" role="alert"></p>
+</section>
+<article id="music">
 <div class="sleeve">
 <div id="slides">
 <img draggable="false" src="assets/images/cover.png" alt="彩虹橫跨翠綠山林，前景是韓文書法與 2027 年落款">
@@ -110,4 +131,5 @@ footer{margin-top:30px;border-top:1px solid #17446c38;padding-top:12px}
 <script src="data/tracks.js"></script>
 <script src="data/lyrics.js"></script>
 <script src="scripts/player.js"></script>
+<script src="scripts/video.js"></script>
 </html>
